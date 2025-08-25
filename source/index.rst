@@ -49,6 +49,7 @@ Sommaire
    docs/2-Controler_un_robot/3-Defi.rst
    docs/2-Controler_un_robot/4-Capteurs.rst
    docs/2-Controler_un_robot/5-PID.rst
+   docs/2-Controler_un_robot/6-Tuner_un_PID.rst
    docs/2-Controler_un_robot/6-Pneumatique.rst
    docs/2-Controler_un_robot/7-Communication.rst
    docs/2-Controler_un_robot/8-Camera.rst

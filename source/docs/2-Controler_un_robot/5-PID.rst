@@ -6,7 +6,7 @@ Introduction
 
 Quand on veut que le robot atteigne une position précise, suive une trajectoire, ou maintienne une vitesse constante, 
 il ne suffit pas de lui dire "avance" ou "tourne". Il faut contrôler *comment* il s'en approche, et avec quelle précision. 
-C’est là qu’intervient le **PID**, un algorithme de régulation très utilisé en robotique, industrie, aéronautique… et bien sûr, 
+C’est là qu’intervient le **PID**, un algorithme de régulation très utilisé dans l'industrie, en aéronautique… et bien sûr, 
 en robotique.
 
 Qu’est-ce qu’un PID ?
@@ -131,7 +131,8 @@ Formule
    \text{Commande}_I = k_I \cdot \int_0^t \text{erreur}(t) \, dt
 
 - Le symbole :math:`\int` représente une **intégrale**, c’est-à-dire une **somme continue**.
-- En robotique, on **approxime** cela en additionnant l’erreur à chaque cycle :
+- ``dt`` représente **le pas de temps** entre chaque mesure (typiquement 0.02s en FTC/FRC).
+- En robotique, on **approxime** l'intégrale en additionnant l’erreur à chaque cycle :
 
 .. math::
 
@@ -265,20 +266,42 @@ Chaque terme a un rôle distinct :
    * - D
      - Anticiper les erreurs futures
 
-Code C++ complet minimal
+Code complet
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
-.. code-block:: cpp
+.. tab-set::
 
-   double error = setpoint - current;
-   errorSum += error * dt;
-   double dError = (error - lastError) / dt;
-   lastError = error;
+    .. tab-item:: C++
 
-   double output = kP * error + kI * errorSum + kD * dError;
+      .. code-block:: cpp
 
-   setMotorVoltage(output);
+        double error = setpoint - current;
+        errorSum += error * dt;
+        double dError = (error - lastError) / dt;
+        lastError = error;
 
+        double output = kP * error + kI * errorSum + kD * dError;
+
+        setMotorVoltage(output);
+
+    .. tab-item:: Java
+
+      .. code-block:: java
+
+        double error = setpoint - current;
+        errorSum += error * dt;
+        double dError = (error - lastError) / dt;
+        lastError = error;
+
+        double output = kP * error + kI * errorSum + kD * dError;
+
+        setMotorVoltage(output);
+
+.. note::
+
+   Les coefficients ``kP``, ``kI`` et ``kD`` doivent être **ajustés ("tunés")** pour chaque système afin d'obtenir un comportement optimal.  
+   Pour savoir comment régler ces paramètres, consulte la page :doc:`/docs/2-Controler_un_robot/6-Tuner_un_PID`.
+   
 .. note::
 
    Ce contrôleur est générique et réutilisable mais pas optimisé. Il est préférable d'utiliser un contrôleur PID déjà implémenté comme ``PidRBL``.
